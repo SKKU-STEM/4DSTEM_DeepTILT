@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated paper."
+title: "4DSTEM_DeepTILT: Deep-learning-assisted 4D-STEM workflow for high-precision tilt orientation mapping of Fe-Co thin films"
+authors:
+  - family-names: Kim
+    given-names: Young-Hoon
+  - family-names: Yang
+    given-names: Sang-Hyeok
+  - family-names: Kim
+    given-names: Su Jae
+  - family-names: Nam
+    given-names: Su-Hyeon
+  - family-names: Jo
+    given-names: Jeong-Hyeon
+  - family-names: Jeong
+    given-names: Se-Young
+  - family-names: Kim
+    given-names: Ho-Sup
+  - family-names: Kim
+    given-names: Young-Min
+doi: 10.1038/s41524-026-02190-y
+year: 2026
+repository-code: "https://github.com/SKKU-STEM/4DSTEM_DeepTILT"

@@ -1,0 +1,31 @@
+device: cuda:0
+seed: 42
+
+model:
+  input_size: 192
+  latent_dim: 64
+
+training:
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.0001
+  num_workers: 0
+
+preprocess:
+  rebin_cbed_size: 192
+  auto_crop: true
+  threshold_for_center: 200
+  collection_angle_mrad: 200
+  zero_disk_radius_mrad: 15
+  eps: 1.0e-8
+
+# Add one or more uint8/aligned 4D-STEM dm4 datasets here.
+datasets:
+  - name: FeCo_4DSTEM
+    input_dm4: data/raw_dm4/FeCo_4DSTEM_uint8.dm4
+    output_dir: results/cae/FeCo_4DSTEM
+
+save:
+  save_npy: true
+  save_hspy: true
+  save_blo: true

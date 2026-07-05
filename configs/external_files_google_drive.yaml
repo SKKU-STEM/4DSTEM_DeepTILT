@@ -1,0 +1,18 @@
+# Google Drive file manifest for 4DSTEM_DeepTILT.
+# The local paths match the example config files.
+
+files:
+  - name: FeCo_4DSTEM_uint8.dm4
+    description: Raw/aligned 4D-STEM dataset converted to uint8; optional input for CAE reconstruction.
+    google_drive_id: 1KciKq4SpSF82d4ToPeF_Glo2mCx6islK
+    output_path: data/raw_dm4/FeCo_4DSTEM_uint8.dm4
+
+  - name: CAE_reconstructed.dm4
+    description: CAE-reconstructed 4D-STEM dataset; main input for DCNN inference.
+    google_drive_id: 1R6V1UDd9v64Ac0zG674_28p3l2QaW4V3
+    output_path: data/reconstructed_dm4/CAE_reconstructed.dm4
+
+  - name: pretrained_DCNN.pt
+    description: Pretrained DCNN model weights.
+    google_drive_id: 17_mwm6P5A7-pK8GiOJkawSXJ4rtws1p4
+    output_path: models/pretrained_DCNN.pt

@@ -1,0 +1,22 @@
+device: cuda:0
+
+# Class definitions used for the pretrained model.
+labels: [Fe, MgO, Zero]
+x_tilt_mrad: {start: -150, stop: 150, step: 5}
+y_tilt_mrad: {start: -150, stop: 150, step: 5}
+
+model:
+  weights: models/pretrained_DCNN.pt
+  backbone: resnet34
+  input_channels: 1
+  rotation_classes: 181
+
+data:
+  # Set transpose_axes: true when HyperSpy loads the SI axes opposite to the expected
+  # (scan_y, scan_x, q_y, q_x) order. This mirrors the original hs.load(...).T.data behavior.
+  transpose_axes: true
+  batch_size: 32
+  datasets:
+    - name: FeCo_4DSTEM
+      input_dm4: data/reconstructed_dm4/CAE_reconstructed.dm4
+      output_dir: results/dcnn_maps/FeCo_4DSTEM

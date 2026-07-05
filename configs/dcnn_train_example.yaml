@@ -1,0 +1,33 @@
+device: cuda:0
+seed: 42
+
+# Optional retraining configuration.
+# The simulated DCNN training dataset is not included in this repository.
+training_data_dir: external_train_dataset
+output_dir: results/dcnn_train
+
+labels: [Fe, MgO, Zero]
+x_tilt_mrad: {start: -150, stop: 150, step: 5}
+y_tilt_mrad: {start: -150, stop: 150, step: 5}
+
+model:
+  backbone: resnet34
+  input_channels: 1
+  rotation_classes: 181
+
+preprocess:
+  resize_before_crop: 231
+  center_crop: 140
+  resize_after_crop: 192
+  random_translate: 0.01
+  max_random_rotation_deg: 90
+  max_log_augmentation_count: 30
+  gaussian_noise_sigma: [1.0e-6, 1.0e-5]
+
+training:
+  batch_size: 256
+  epochs: 100
+  learning_rate: 0.001
+  num_workers: 0
+  train_fraction: 0.8
+  save_every: 1
